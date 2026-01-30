@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style/main.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Quill Editor -->
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+
+    <title>Student Tracker App</title>
+</head>
+<body>
+    <header>
+        <h1>Sādhanā . Dhyāna . Ātman . Ekāgratā</h1>
+    </header>
+    <main>        
+
+  <!-- Timer Setup -->
+        <section id="focus" class="screen active">
+  <h2>Focus</h2>
+
+  <!-- YouTube Button -->
+  <button id="youtubeBtn">YouTube</button>
+    <h1></h1>
+  <div class="timer-setup">
+    <div class="time-inputs">
+      <input id="hoursInput" type="number" placeholder="HH" min="0">
+      <input id="minutesInput" type="number" placeholder="MM" min="0" max="59">
+      <input id="secondsInput" type="number" placeholder="SS" min="0" max="59">
+    </div>
+
+    <div id="timerDisplay">00:00:00</div>
+
+    <div class="timer-controls">
+      <button id="startBtn" class="primary">Start</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="endBtn" class="danger">Stop</button>
+    </div>
+  </div>
+</section>
+<section id="notesSection" class="screen">
+
+  <h3>Notes</h3>
+
+  <div id="noteInputRow">
+    <input
+      id="newNoteTitle"
+      type="text"
+      placeholder="Title"
+    />
+
+    <div id="newNoteEditor"></div>
+
+    <button id="addNoteBtn">Add</button>
+  </div>
+<input
+  type="text"
+  id="noteSearch"
+  placeholder="Search notes by title…"
+  style="
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: rgba(20,24,33,0.9);
+    color: #e8eaf0;
+  "
+/>
+
+  <!-- ✅ REQUIRED -->
+  <div id="notesList"></div>
+</section>
+
+        <section id="calendar" class="screen">
+            <h2>Calendar</h2>
+            
+            <div id="streakInfo">
+            <p>🔥 Current Streak: <span id="currentStreak">0</span> days</p>
+           </div>
+<div id="calendarHeader">
+  <button id="prevMonthBtn">◀</button>
+  <span id="calendarTitle"></span>
+  <button id="nextMonthBtn">▶</button>
+</div>
+  <div id="reminderModal" style="display:none" >
+  <div class="modal-content">
+    <h3 id="reminderDateTitle">Add Reminder</h3>
+
+    <input type="time" id="reminderTime">
+    <input type="text" id="reminderText" placeholder="What to do?">
+
+    <button id="saveReminderBtn">Save</button>
+    <button id="closeReminderBtn">Close</button>
+  </div>
+</div>
+
+<div id="weekdayHeader">
+  <span>Sun</span>
+  <span>Mon</span>
+  <span>Tue</span>
+  <span>Wed</span>
+  <span>Thu</span>
+  <span>Fri</span>
+  <span>Sat</span>
+</div>
+<div id="calendarGrid"></div>
+        </section>
+        <div id="reminderModal" style="display:none">
+  <div class="modal-content">
+    <h3>Add Reminder</h3>
+    <input type="time" id="reminderTime">
+    <input type="text" id="reminderText" placeholder="What to do?">
+    <button id="saveReminderBtn">Save</button>
+    <button id="closeReminderBtn">Close</button>
+  </div>
+</div>
+
+        <section id="music" class="screen">
+    <h2>Music</h2>
+
+    <div id="frequencyLibrary">
+
+        <h3>Low Frequencies (0–100 Hz)</h3>
+
+        <div class="freq-card" data-tone="40">
+            <strong>40–80 Hz</strong>
+            <p>Grounding · Steady background · Calm focus</p>
+            <button class="freqBtn">Play</button>
+        </div>
+
+        <div class="freq-card" data-tone="80">
+            <strong>80–100 Hz</strong>
+            <p>Light grounding · Background hum</p>
+            <button class="freqBtn">Play</button>
+        </div>
+
+        <h3>Mid Frequencies (100–500 Hz)</h3>
+
+        <div class="freq-card" data-tone="174">
+            <strong>174 Hz</strong>
+            <p>Relaxed alertness · Gentle awareness</p>
+            <button class="freqBtn">Play</button>
+        </div>
+
+        <div class="freq-card" data-tone="285">
+            <strong>285 Hz</strong>
+            <p>Concentration · Mental steadiness</p>
+            <button class="freqBtn">Play</button>
+        </div>
+
+        <div class="freq-card" data-tone="432">
+            <strong>432 Hz</strong>
+            <p>Calm listening · Subjective comfort</p>
+            <button class="freqBtn">Play</button>
+        </div>
+
+        <h3>High Frequencies (500+ Hz)</h3>
+
+        <div class="freq-card" data-tone="528">
+            <strong>528 Hz</strong>
+            <p>Alert presence · Short-term focus</p>
+            <button class="freqBtn">Play</button>
+        </div>
+
+        <div class="freq-card" data-tone="963">
+            <strong>963 Hz</strong>
+            <p>High alertness · Use briefly</p>
+            <button class="freqBtn">Play</button>
+        </div>
+
+        <h3>Noise Types</h3>
+
+        <div class="freq-card" data-noise="white">
+            <strong>White Noise</strong>
+            <p>Masks sudden sounds · Study background</p>
+            <button class="freqBtn">Play</button>
+        </div>
+
+        <div class="freq-card" data-noise="pink">
+            <strong>Pink Noise</strong>
+            <p>Smoother balance · Sustained focus</p>
+            <button class="freqBtn">Play</button>
+        </div>
+
+        <div class="freq-card" data-noise="brown">
+            <strong>Brown Noise</strong>
+            <p>Deep calm · Low-frequency emphasis</p>
+            <button class="freqBtn">Play</button>
+        </div>
+
+        <p class="freq-disclaimer">
+            Frequency effects vary by person.  
+            This section is informational and optional.  
+            Not a medical or therapeutic tool.
+        </p>
+
+    </div>
+</section>
+
+        <section id="meditation" class="screen">
+    <h2>Meditation</h2>
+
+    <div class="meditation-cards">
+        <button class="med-card" data-mode="om">🕉 OM Meditation</button>
+        <button class="med-card" data-mode="silent">Silent Meditation</button>
+        <button class="med-card" data-mode="breathing">🌬 Breathing Guide</button>
+        <button class="med-card" data-mode="trataka">🕯 Trataka</button>
+    </div>
+</section>
+
+<!-- Fullscreen Meditation Mode -->
+<div id="meditationPlayer" class="screen">
+    <button id="exitMeditationBtn">✕</button>
+
+    <h2 id="meditationTitle"></h2>
+    <p id="meditationHint"></p>
+    <div id="omContainer">
+  <svg viewBox="0 0 300 300">
+    <defs>
+      <path
+        id="omPath"
+        d="M150,150 m-110,0 a110,110 0 1,1 220,0 a110,110 0 1,1 -220,0"
+      />
+    </defs>
+
+    <text>
+      <textPath href="#omPath">
+        ॐ ॐ ॐ ॐ ॐ ॐ ॐ ॐ ॐ ॐ ॐ ॐ ॐ ॐ ॐ
+      </textPath>
+    </text>
+  </svg>
+</div>
+
+
+    <div id="breathingCircle"></div>
+    <div id="candleWrapper">
+    <div id="flame"></div>
+    <div id="wick"></div>
+    <div id="candleBody"></div>
+    </div>
+
+    <div class="med-controls">
+        <select id="meditationDuration">
+            <option value="120">2 min</option>
+            <option value="300">5 min</option>
+            <option value="600">10 min</option>
+        </select>
+
+        <button id="startMeditationBtn">Start</button>
+        <button id="stopMeditationBtn">Stop</button>
+    </div>
+</div>
+
+
+        <section id="review" class="screen">
+    <h2>Review</h2>
+
+    <div class="review-card">
+        <h3>Focused Time</h3>
+        <div id="focusedTimeText">0 min</div>
+        <div class="progress-bar">
+            <div id="focusedBar" class="progress-fill"></div>
+        </div>
+    </div>
+
+    <div class="review-card">
+        <h3>Waste Time</h3>
+        <div id="wasteTimeText">0 min</div>
+        <div class="progress-bar">
+            <div id="wasteBar" class="progress-fill"></div>
+        </div>
+    </div>
+    <div id="weeklyInsights">
+  <h3>Trend: <span id="trendText">—</span></h3>
+  <h3>Current Streak: <span id="streakText">0</span> days</h3>
+
+  <h3>Weekly Insight</h3>
+  <p>Total Focus: <span id="weekFocusText">0</span></p>
+  <p>Total Waste: <span id="weekWasteText">0</span></p>
+  <p>Best Day: <span id="bestDayText">—</span></p>
+  <p>Worst Day: <span id="worstDayText">—</span></p>
+</div>
+
+
+</section>
+
+        <section id="thought" class="screen">
+            <h2>Thought</h2>
+            <p>Placeholder content for the Thought screen.</p>
+        </section>
+    </main>
+    <nav>
+    <a href="#focus" class="nav-link active" data-target="focus">Focus</a>
+    <a href="#notesSection" class="nav-link" data-target="notesSection">Notes</a>
+    <a href="#calendar" class="nav-link" data-target="calendar">Calendar</a>
+    <a href="#music" class="nav-link" data-target="music">Music</a>
+    <a href="#meditation" class="nav-link" data-target="meditation">Meditation</a>
+    <a href="#review" class="nav-link" data-target="review">Review</a>
+    </nav>
+
+<div id="intentOverlay"> 
+    <div class="modal-content"> 
+        <h1>Why are you opening YouTube?</h1> 
+        <button id="intentLectureBtn">Lecture / Study</button> 
+        <button id="intentWasteBtn">Shorts / Timepass</button> 
+    </div> 
+</div>
+<script src="scripts/router.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

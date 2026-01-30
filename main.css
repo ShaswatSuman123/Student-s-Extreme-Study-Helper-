@@ -1,0 +1,955 @@
+/* Global Styles */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #0f1115;
+    color: #e0e0e0;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-y: auto;
+}
+:root {
+  --bg-main: #0b0d12;
+  --bg-card: #141821;
+  --bg-soft: #1a1f2b;
+
+  --text-main: #e8eaf0;
+  --text-muted: #9aa0b3;
+
+  --accent-focus: #4ade80;   /* green */
+  --accent-waste: #f87171;   /* red */
+  --accent-blue: #60a5fa;    /* calm blue */
+  --accent-gold: #facc15;   /* divine highlight */
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+
+  --shadow-soft: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+#intentOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+}
+.modal-content {
+    background: #1a1d23;
+    padding: 24px;
+    border-radius: 16px;
+    max-width: 320px;
+    margin: auto;
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+}
+
+/* Screen Styles */
+
+
+/* Header Styles */
+header {
+    background-color: #0f1115;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 300;
+    color: #ffffff;
+}
+
+/* Button Styles */
+button, .button {
+    background-color: #1a1d23;
+    color: #e0e0e0;
+    border: none;
+    border-radius: 16px;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 400;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.1s ease;
+}
+
+button:hover, .button:hover {
+    background-color: #252830;
+}
+
+button:active, .button:active {
+    transform: scale(0.97);
+}
+
+/* Navigation Styles */
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #1a1d23;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+}
+
+nav a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: #b0b0b0;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    border-radius: 16px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+nav a.active {
+    background-color: #252830;
+    color: #ffffff;
+}
+
+nav a:active {
+    transform: scale(0.97);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+    .screen {
+        padding: 15px;
+    }
+    header {
+        padding: 15px;
+    }
+    header h1 {
+        font-size: 20px;
+    }
+    button, .button {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    nav a {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+.review-card {
+    background: #1a1d23;
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+}
+
+.progress-bar {
+    background: #333;
+    border-radius: 8px;
+    height: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #4caf50;
+    transition: width 0.3s ease;
+}
+#calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#calendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+#calendarHeader span {
+  font-weight: bold;
+  font-size: 16px;
+}
+#calendarHeader {
+  position: relative;
+  z-index: 5;
+}
+
+#calendarHeader button {
+  pointer-events: auto;
+}
+
+#weekdayHeader {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+.screen {
+    padding-bottom: 90px;
+}
+#frequencyLibrary h3 {
+    margin-top: 20px;
+    font-size: 16px;
+    opacity: 0.85;
+}
+
+.freq-card {
+    background: #1a1d23;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.freq-card p {
+    font-size: 13px;
+    opacity: 0.75;
+    margin: 6px 0 10px;
+}
+
+.freqBtn {
+    font-size: 14px;
+}
+
+.freq-disclaimer {
+    font-size: 11px;
+    opacity: 0.6;
+    margin-top: 16px;
+}
+/* Meditation UI */
+.meditation-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.med-card {
+    padding: 18px;
+    font-size: 18px;
+    border-radius: 18px;
+}
+
+/* Fullscreen meditation player */
+#meditationPlayer {
+    background: #0b0d11;
+    text-align: center;
+}
+
+#meditationPlayer h2 {
+    margin-top: 80px;
+    font-size: 26px;
+    font-weight: 400;
+}
+
+#meditationPlayer p {
+    margin-top: 20px;
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+#exitMeditationBtn {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+/* Meditation extras */
+.med-controls {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+#breathingCircle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    margin: 40px auto;
+    display: none;
+}
+
+.breathe-in {
+    animation: breatheIn 4s linear forwards;
+}
+
+.breathe-out {
+    animation: breatheOut 6s linear forwards;
+}
+
+@keyframes breatheIn {
+    from { transform: scale(1); }
+    to { transform: scale(1.6); }
+}
+
+@keyframes breatheOut {
+    from { transform: scale(1.6); }
+    to { transform: scale(1); }
+}
+/* Trataka Candle */
+#candleWrapper {
+    display: none;
+    margin-top: 80px;
+    position: relative;
+    width: 60px;
+    height: 180px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#flame {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 24px;
+    height: 60px;
+    background: radial-gradient(
+        ellipse at center,
+        #fff6a9 0%,
+        #ffd65c 40%,
+        #ff9c00 70%,
+        rgba(255, 156, 0, 0) 100%
+    );
+    border-radius: 50% 50% 50% 50%;
+    transform: translateX(-50%);
+    filter: blur(0.5px);
+    animation: flameFlicker 4s infinite ease-in-out;
+}
+
+#wick {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    width: 2px;
+    height: 12px;
+    background: #222;
+    transform: translateX(-50%);
+}
+
+#candleBody {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    width: 40px;
+    height: 100px;
+    background: #eee;
+    border-radius: 6px;
+    transform: translateX(-50%);
+}
+
+/* Subtle realistic movement */
+@keyframes flameFlicker {
+    0% {
+        transform: translateX(-50%) scale(1) rotate(0deg);
+        opacity: 0.9;
+    }
+    50% {
+        transform: translateX(-48%) scale(1.05) rotate(1deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) scale(1) rotate(-1deg);
+        opacity: 0.95;
+    }
+}
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+#timerDisplay {
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+  margin: 20px 0;
+  color: var(--accent-focus);
+}
+.time-inputs input {
+  background: var(--bg-soft);
+  border: none;
+  color: var(--text-main);
+  padding: 14px;
+  width: 80px;
+  text-align: center;
+  font-size: 16px;
+  border-radius: var(--radius-md);
+}
+button {
+  background: var(--bg-soft);
+  color: var(--text-main);
+  border-radius: var(--radius-lg);
+  padding: 14px 22px;
+  font-size: 15px;
+  border: none;
+  box-shadow: var(--shadow-soft);
+}
+
+button.primary {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  color: #062e14;
+}
+
+button.danger {
+  background: linear-gradient(135deg, #ef4444, #f87171);
+}
+.progress-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.progress-fill.focus {
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+.progress-fill.waste {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.progress-fill {
+  height: 100%;
+  transition: width 0.6s ease;
+}
+
+.freq-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.freq-card h3 {
+  color: var(--accent-gold);
+}
+#meditationPlayer {
+  background: radial-gradient(circle at center, #0b0d12, #000);
+}
+.candle {
+  width: 20px;
+  height: 60px;
+  background: #fff;
+  margin: auto;
+  border-radius: 6px;
+}
+
+.flame {
+  width: 14px;
+  height: 30px;
+  background: radial-gradient(circle at 50% 60%, #ffd966, #ff8c00, transparent);
+  border-radius: 50% 50% 50% 50%;
+  animation: flicker 0.15s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: rotate(-1deg) scale(0.98); }
+  to   { transform: rotate(1deg) scale(1.02); }
+}
+/* Calendar container */
+#calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Calendar day base */
+.calendar-day {
+  background: linear-gradient(180deg, #141821, #0f131b);
+  color: var(--text-main);
+  border-radius: 12px;
+  padding: 10px 0;
+  font-size: 13px;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+/* Focused day */
+.calendar-day.focused {
+  background: linear-gradient(180deg, rgba(34,197,94,0.25), rgba(34,197,94,0.1));
+  border: 1px solid var(--accent-focus);
+  color: #d1fae5;
+}
+
+/* Waste day */
+.calendar-day.waste {
+  background: linear-gradient(180deg, rgba(239,68,68,0.25), rgba(239,68,68,0.1));
+  border: 1px solid var(--accent-waste);
+  color: #fee2e2;
+}
+
+/* Empty */
+.calendar-day.empty {
+  opacity: 0.25;
+}
+
+.timer-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.time-inputs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+.timer-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.time-inputs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.time-inputs input {
+  width: 64px;
+  text-align: center;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #141821;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+#timerDisplay {
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin: 10px 0 16px;
+  color: #e5e7eb;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+#youtubeBtn {
+  background: linear-gradient(135deg, #ff3b3b, #cc0000);
+  color: white;
+  border-radius: 1500px;
+  padding: 25px 54px;
+  font-weight: 100;
+  margin: 10px auto 20px;
+  display:flex ;
+  box-shadow: 0 10px 30px rgba(255,0,0,0.25);
+}
+
+#youtubeBtn:hover {
+  transform: scale(1.03);
+}
+
+#calendarHeader {
+  outline: 2px solid red;
+}
+.screen {
+    display: none;
+    position: relative;
+
+    padding: 20px;
+    padding-bottom: calc(var(--nav-height) + 16px);
+
+    min-height: 100vh;
+    overflow-y: auto;
+
+    animation: fadeUp 0.35s ease;
+}
+
+.screen.active {
+    display: block;
+}
+:root {
+  --nav-height: 84px;
+}
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    height: var(--nav-height);
+    padding: 0; /* ❗ important */
+
+    background-color: #1a1d23;
+    border-top: 1px solid #333;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+}
+nav a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+
+    padding: 10px 0; /* touch-friendly but controlled */
+    font-size: 13px;
+
+    color: #b0b0b0;
+    border-radius: 14px;
+}
+/* ---------- UI POLISH (SAFE) ---------- */
+
+.screen {
+  backdrop-filter: blur(2px);
+}
+
+.review-card,
+.freq-card,
+.med-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.review-card:hover,
+.freq-card:hover,
+.med-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 45px rgba(0,0,0,0.55);
+}
+
+button {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.review-card {
+  background: linear-gradient(180deg, #161b26, #0f131c);
+}
+button.primary {
+  box-shadow: 0 0 0 1px rgba(34,197,94,0.4),
+              0 0 25px rgba(34,197,94,0.25);
+}
+.progress-fill {
+  transition: width 0.8s cubic-bezier(.4,0,.2,1);
+}
+html, body {
+    background-image:
+     
+      url("../assets/icons/bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 12, 17, 0.75);
+    z-index: -1;
+}
+/* ============================= */
+/* 🌿 Spiritual Meditation Theme */
+/* ============================= */
+
+#meditationPlayer {
+    background:
+      radial-gradient(
+        circle at center,
+        rgba(255, 215, 128, 0.08),
+        rgba(10, 12, 17, 0.95) 70%
+      );
+}
+#meditationPlayer[data-mode="om"] {
+    background:
+      radial-gradient(
+        circle at center,
+        rgba(250, 204, 21, 0.18),
+        rgba(10, 12, 17, 0.95) 70%
+      );
+}
+#meditationPlayer h2 {
+    text-shadow:
+      0 0 10px rgba(250, 204, 21, 0.6),
+      0 0 30px rgba(250, 204, 21, 0.25);
+}
+#meditationPlayer[data-mode="breathing"] {
+    background:
+      radial-gradient(
+        circle at center,
+        rgba(96, 165, 250, 0.18),
+        rgba(10, 12, 17, 0.95) 70%
+      );
+}
+#breathingCircle {
+    box-shadow:
+      0 0 40px rgba(96, 165, 250, 0.35);
+}
+#meditationPlayer[data-mode="trataka"] {
+    background:
+      radial-gradient(
+        circle at center,
+        rgba(255, 140, 0, 0.2),
+        rgba(10, 12, 17, 0.96) 75%
+      );
+}
+#flame {
+    box-shadow:
+      0 0 25px rgba(255, 156, 0, 0.6),
+      0 0 60px rgba(255, 156, 0, 0.35);
+}
+/* 🕉️ OM Rotating Ring */
+#omRing {
+    position: relative;
+    margin: 60px auto 20px;
+
+    width: 260px;
+    height: 260px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 14px;
+
+    color: rgba(250, 204, 21, 0.85); /* divine gold */
+
+    border-radius: 50%;
+
+    animation: omRotate 40s linear infinite;
+
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Show only during OM meditation */
+#meditationPlayer[data-mode="om"] #omRing {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Rotation animation */
+@keyframes omRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+#meditationPlayer[data-mode="om"] #omRing {
+    text-shadow:
+      0 0 10px rgba(250, 204, 21, 0.6),
+      0 0 25px rgba(250, 204, 21, 0.35),
+      0 0 50px rgba(250, 204, 21, 0.2);
+}
+/* 🕉️ OM Sacred Circular Animation */
+
+#omContainer {
+    width: 260px;
+    height: 260px;
+    margin: 50px auto 20px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#meditationPlayer[data-mode="om"] #omContainer {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#omContainer svg {
+    width: 100%;
+    height: 100%;
+    animation: omSpin 40s linear infinite;
+}
+
+#omContainer text {
+    font-size: 20px;
+    letter-spacing: 12px;
+    fill: rgba(250, 204, 21, 0.9); /* divine gold */
+    text-shadow:
+      0 0 10px rgba(250, 204, 21, 0.6),
+      0 0 25px rgba(250, 204, 21, 0.35),
+      0 0 50px rgba(250, 204, 21, 0.2);
+}
+
+/* Smooth sacred rotation */
+@keyframes omSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+:root {
+  --nav-height: 68px;   /* was ~72px */
+}
+#reminderModal {
+    position: right;
+    inset: 0;
+
+    /* glass overlay */
+    background: rgba(10, 12, 17, 0.35);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(8px);
+
+    display: none;
+    align-items: center;
+    justify-content:center;
+    padding: 20px;
+  
+    z-index: 9999;
+}
+
+
+#reminderModal .modal-content {
+    width: 90%;
+    max-width: 320px;
+    background: rgba(20, 24, 33, 0.92);
+    border-radius: 18px;
+    padding: 22px;
+
+    box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+    text-align: center;
+}
+/* =============================== */
+/* 🔔 Calendar Reminder Indicator  */
+/* =============================== */
+
+.calendar-day.has-reminder {
+  position: relative;
+}
+
+.calendar-day.has-reminder::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  background: #ef4444;
+  border-radius: 50%;
+}
+
+/* ✅ FIX INVALID CSS (do NOT remove modal) */
+#reminderModal {
+  position: flex-start;
+}
+body.modal-open {
+    overflow: hidden;
+}
+/* ===== NOTES LAYOUT ===== */
+#notesSection {
+  height: calc(100vh - 140px);
+  display: flex;
+  flex-direction: column;
+}
+
+#noteInputRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+#newNoteTitle {
+  width: 180px;
+  padding: 8px;
+}
+
+#newNoteEditor {
+  flex: 1;
+  background: #fff;
+  color: #000;
+  border-radius: 8px;
+}
+
+#notesList {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  padding-bottom: 80px;
+}
+
+.note-card {
+  background: rgba(20,24,33,0.95);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.note-card h4 {
+  margin: 0 0 6px;
+}
+
+.note-time {
+  font-size: 11px;
+  opacity: 0.6;
+  margin-top: 8px;
+}
+
+.note-delete {
+  margin-top: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #f87171;
+}
+.note-card div {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+/* FORCE notes to behave like a screen */
+#notesSection {
+  display: none;
+}
+
+#notesSection.active {
+  display: block;
+}
